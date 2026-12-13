@@ -53,6 +53,12 @@ input:focus, textarea:focus, select:focus { border-color: var(--violet); box-sha
 .button:disabled { cursor: wait; opacity: .5; transform: none; }
 .button.secondary { color: var(--ink); background: rgba(255,255,255,.1); }
 .privacy { margin-top: 13px; color: var(--muted); font-size: 12px; }
+.toggle-row { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); cursor: pointer; }
+.toggle-row input { width: 18px; height: 18px; accent-color: var(--lime); }
+.notice { display: none; margin-top: 18px; padding: 16px; border-left: 3px solid var(--violet); border-radius: 0 14px 14px 0; background: rgba(169,149,255,.1); }
+.notice strong { color: var(--violet); }
+.notice p { margin: 5px 0 0; color: var(--muted); }
+.notice .button { margin-top: 12px; }
 .list { display: grid; gap: 10px; margin-top: 16px; }
 .list-item { display: flex; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.035); }
 .list-item strong { display: block; }

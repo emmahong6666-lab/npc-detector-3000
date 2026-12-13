@@ -57,6 +57,17 @@
           <p class="card-intro">New report and screenshot signals appear here automatically. Every serious case still needs a human review.</p>
           <div class="list" id="detection-list"></div>
         </section>
+        <section class="card wide" id="feature-updates">
+          <h2>Feature updates</h2>
+          <p class="card-intro">Get a small in-app notice when bot-detection features change. Nothing leaves this browser.</p>
+          <label class="toggle-row"><input id="feature-notifications" type="checkbox" /> Notify me about new detection features</label>
+          <div class="notice" id="feature-update" role="status">
+            <strong>New detection feature</strong>
+            <p>Reports and flagged screenshot checks now add signals to your Current session list.</p>
+            <button class="button secondary" id="feature-update-dismiss" type="button">Mark as read</button>
+          </div>
+          <div class="privacy" id="notification-status" aria-live="polite"></div>
+        </section>
         <section class="card wide" id="ask">
           <h2>04 / Ask the safety AI</h2>
           <p class="card-intro">Ask a real question about a suspicious message or moment. The API key stays on the server.</p>

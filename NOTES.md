@@ -15,6 +15,7 @@ Then open http://localhost:3000 in a browser. The server reads `.env`; it stays 
 - AI instructions come from the `My AI’s instructions` section of `BRIEF.md` with every AI request.
 - Reports and sample session data save in the browser through `storage.js`.
 - New report signals and flagged screenshot checks are added to the current-session list and persist in browser storage.
+- Feature updates now have a local opt-in notice; no email, account, location, or browser push permission is used.
 - Saves on this computer only for now.
 - Serious flags are for human review; the app does not automatically punish players.
 
@@ -24,6 +25,8 @@ Then open http://localhost:3000 in a browser. The server reads `.env`; it stays 
 2. **Check a screenshot — works.** Choose an image in “02 / Check a screenshot,” then press “Check with AI”; the result appears after “Thinking…” finishes.
 3. **See current-session detections — works.** Open “03 / Current session”; sample signals appear immediately, and new report/screenshot signals are added automatically.
 4. **Ask the AI a safe question — works.** Enter a real question in “04 / Ask the safety AI” and press “Ask AI”; the answer appears without exposing the API key.
+
+5. **Feature update notices — works.** Turn on “Notify me about new detection features”; the current update notice appears, and “Mark as read” hides it on this browser.
 
 ## Next
 

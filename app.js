@@ -4,6 +4,13 @@ const state = {
   reports: storage.loadReports(),
   detections: storage.loadDetections(),
   screenshotDataUrl: "",
+  featureNotifications: storage.loadFeatureNotifications(),
+};
+
+const featureUpdate = {
+  id: "session-detection-signals-1",
+  title: "Current-session signals are now connected",
+  message: "New reports and flagged screenshot checks now appear automatically in the Current session list.",
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -37,6 +44,15 @@ function addDetection(detection) {
   state.detections.unshift({ id: crypto.randomUUID(), reviewed: false, ...detection });
   storage.saveDetections(state.detections);
   renderDetections();
+}
+
+function renderFeatureNotifications() {
+  const toggle = $("#feature-notifications");
+  const notice = $("#feature-update");
+  if (!toggle || !notice) return;
+  toggle.checked = state.featureNotifications;
+  const hasUnreadUpdate = storage.loadLastFeatureUpdate() !== featureUpdate.id;
+  notice.style.display = state.featureNotifications && hasUnreadUpdate ? "block" : "none";
 }
 
 function escapeHtml(value) {
@@ -126,6 +142,22 @@ $("#question-form").addEventListener("submit", (event) => {
   askAI(question, undefined, $("#question-button"), $("#question-result"), $("#question-error"));
 });
 
+$("#feature-notifications").addEventListener("change", (event) => {
+  state.featureNotifications = event.currentTarget.checked;
+  storage.saveFeatureNotifications(state.featureNotifications);
+  $("#notification-status").textContent = state.featureNotifications
+    ? "Feature update notices are on for this browser."
+    : "Feature update notices are off.";
+  renderFeatureNotifications();
+});
+
+$("#feature-update-dismiss").addEventListener("click", () => {
+  storage.saveLastFeatureUpdate(featureUpdate.id);
+  $("#notification-status").textContent = "Update marked as read.";
+  renderFeatureNotifications();
+});
+
 renderReports();
 renderDetections();
+renderFeatureNotifications();
 fetch("/api/health").catch(() => { $("#server-status").textContent = "AI server needs attention"; $("#server-status-dot").style.background = "var(--coral)"; });

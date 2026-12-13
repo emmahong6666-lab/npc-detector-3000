@@ -1,5 +1,7 @@
 const REPORTS_KEY = "npc-detector-reports";
 const DETECTIONS_KEY = "npc-detector-detections";
+const FEATURE_NOTIFICATIONS_KEY = "npc-detector-feature-notifications";
+const LAST_FEATURE_UPDATE_KEY = "npc-detector-last-feature-update";
 
 const sampleReports = [
   {
@@ -60,5 +62,21 @@ export const storage = {
 
   saveDetections(detections) {
     write(DETECTIONS_KEY, detections);
+  },
+
+  loadFeatureNotifications() {
+    return read(FEATURE_NOTIFICATIONS_KEY, false);
+  },
+
+  saveFeatureNotifications(enabled) {
+    write(FEATURE_NOTIFICATIONS_KEY, enabled);
+  },
+
+  loadLastFeatureUpdate() {
+    return window.localStorage.getItem(LAST_FEATURE_UPDATE_KEY) || "";
+  },
+
+  saveLastFeatureUpdate(updateId) {
+    window.localStorage.setItem(LAST_FEATURE_UPDATE_KEY, updateId);
   },
 };
