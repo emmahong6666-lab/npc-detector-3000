@@ -33,11 +33,17 @@ function renderDetections() {
   `).join("");
 }
 
+function addDetection(detection) {
+  state.detections.unshift({ id: crypto.randomUUID(), reviewed: false, ...detection });
+  storage.saveDetections(state.detections);
+  renderDetections();
+}
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
 }
 
-async function askAI(message, imageDataUrl, button, resultElement, errorElement) {
+async function askAI(message, imageDataUrl, button, resultElement, errorElement, onSuccess) {
   button.disabled = true;
   const originalText = button.textContent;
   button.textContent = "Thinking…";
@@ -53,6 +59,7 @@ async function askAI(message, imageDataUrl, button, resultElement, errorElement)
     if (!response.ok || body.error) throw new Error(body.error || "Please check the internet and try again.");
     resultElement.textContent = body.answer;
     resultElement.style.display = "block";
+    if (onSuccess) onSuccess(body.answer);
   } catch (error) {
     showError(errorElement, error.message || "Please check the internet and try again.");
   } finally {
@@ -69,6 +76,13 @@ $("#report-form").addEventListener("submit", (event) => {
     details: form.get("details"), status: "Needs human review", createdAt: new Date().toLocaleString(),
   });
   storage.saveReports(state.reports);
+  addDetection({
+    label: "Reported possible bot",
+    game: form.get("game"),
+    reason: `${form.get("reason")}: ${form.get("details")}`,
+    confidence: "Human review needed",
+    source: "report",
+  });
   renderReports();
   event.currentTarget.reset();
   $("#report-success").textContent = "Report saved for human review.";
@@ -90,7 +104,19 @@ $("#screenshot").addEventListener("change", (event) => {
 $("#screenshot-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!state.screenshotDataUrl) return showError($("#screenshot-error"), "Choose a screenshot first.");
-  askAI("Check this game screenshot for possible bot behavior or a bot scam. Return a short flag first, such as ‘Possible bot’ or ‘No clear bot signal’, then give one brief, safe reason. Do not identify or expose private information. A human must review serious cases.", state.screenshotDataUrl, $("#screenshot-button"), $("#screenshot-result"), $("#screenshot-error"));
+  askAI("Check this game screenshot for possible bot behavior or a bot scam. Return a short flag first, such as ‘Possible bot’ or ‘No clear bot signal’, then give one brief, safe reason. Do not identify or expose private information. A human must review serious cases.", state.screenshotDataUrl, $("#screenshot-button"), $("#screenshot-result"), $("#screenshot-error"), (answer) => {
+    const firstLine = answer.split(/\r?\n/).map((line) => line.trim()).find(Boolean) || "Screenshot checked";
+    const noSignal = /no clear|no evidence|not enough evidence|cannot determine/i.test(answer);
+    if (!noSignal && /bot|scam|suspicious/i.test(answer)) {
+      addDetection({
+        label: firstLine.slice(0, 70),
+        game: "Current game",
+        reason: "AI screenshot check: " + answer.replace(/\s+/g, " ").slice(0, 180),
+        confidence: "AI flag · human review",
+        source: "screenshot",
+      });
+    }
+  });
 });
 
 $("#question-form").addEventListener("submit", (event) => {
