@@ -16,6 +16,7 @@ Then open http://localhost:3000 in a browser. The server reads `.env`; it stays 
 - Reports and sample session data save in the browser through `storage.js`.
 - New report signals and flagged screenshot checks are added to the current-session list and persist in browser storage.
 - Feature updates now have a local opt-in notice; no email, account, location, or browser push permission is used.
+- The app has a low-volume ambient background-music control; sound starts only after the user clicks it because browsers block autoplay.
 - Saves on this computer only for now.
 - Serious flags are for human review; the app does not automatically punish players.
 

@@ -1,4 +1,5 @@
 import { storage } from "./storage.js";
+import { isMusicPlaying, startMusic, stopMusic } from "./music.js";
 
 const state = {
   reports: storage.loadReports(),
@@ -155,6 +156,18 @@ $("#feature-update-dismiss").addEventListener("click", () => {
   storage.saveLastFeatureUpdate(featureUpdate.id);
   $("#notification-status").textContent = "Update marked as read.";
   renderFeatureNotifications();
+});
+
+$("#music-toggle").addEventListener("click", async (event) => {
+  if (isMusicPlaying()) {
+    await stopMusic();
+    event.currentTarget.textContent = "♫ Play background music";
+    event.currentTarget.setAttribute("aria-pressed", "false");
+  } else {
+    await startMusic();
+    event.currentTarget.textContent = "Ⅱ Pause background music";
+    event.currentTarget.setAttribute("aria-pressed", "true");
+  }
 });
 
 renderReports();
